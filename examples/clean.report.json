@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "ok": true,
+  "summary": {
+    "channels": 2,
+    "flagged_channels": 0,
+    "missing_layers": 0,
+    "unexpected_layers": 0
+  },
+  "details": {
+    "layers": [
+      {
+        "layer": "bn",
+        "flagged_channels": 0,
+        "channels": [
+          {
+            "channel": 0,
+            "mean_z": 0.09999950000374998,
+            "variance_ratio": 1.0,
+            "pass": true
+          },
+          {
+            "channel": 1,
+            "mean_z": 0.14142100268524468,
+            "variance_ratio": 1.0,
+            "pass": true
+          }
+        ]
+      }
+    ],
+    "missing": [],
+    "unexpected": []
+  }
+}

@@ -1,0 +1,28 @@
+{
+  "reference": {
+    "bn": {
+      "mean": [
+        0,
+        1
+      ],
+      "var": [
+        1,
+        2
+      ]
+    }
+  },
+  "current": {
+    "bn": {
+      "mean": [
+        3,
+        1
+      ],
+      "var": [
+        1,
+        20
+      ]
+    }
+  },
+  "mean_limit": 1,
+  "ratio_limit": 2
+}
