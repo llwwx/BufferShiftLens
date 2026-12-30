@@ -1,0 +1,29 @@
+{
+  "reference": {
+    "stem": {
+      "mean": [
+        0
+      ],
+      "var": [
+        3
+      ]
+    }
+  },
+  "current": {
+    "stem": {
+      "mean": [
+        1
+      ],
+      "var": [
+        0
+      ]
+    }
+  },
+  "epsilon": 1,
+  "mean_limit": 0.5,
+  "ratio_limit": 4,
+  "output_check": {
+    "radius": 2,
+    "max_shift": 2
+  }
+}

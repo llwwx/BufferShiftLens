@@ -12,6 +12,31 @@
 
 </div>
 
+## One minute · What happens to the same activation?
+
+A channel moves from mean/variance `0/3` to `1/0`. With `epsilon: 1` both existing limits pass, but `"output_check":{"radius":2,"max_shift":2}` catches a peak drift of 3.
+
+Run from the checkout with Python 3.11+. No install needed.
+
+```bash
+python buffershiftlens.py examples/activation_drift.json --json
+```
+
+[Input](examples/activation_drift.json) · [Full report](examples/activation_drift.report.json) · Exit `1` · `details.layers[0].channels[0]`
+
+```json
+{
+  "channel": 0,
+  "mean_z": 0.5,
+  "variance_ratio": 4.0,
+  "pass": false,
+  "peak_shift": 3.0,
+  "output_pass": false
+}
+```
+
+For a reference-normalized input z, the difference is affine in z. The largest absolute change on [−radius, radius] occurs at an endpoint. `peak_shift` uses the same epsilon on both sides. Both settings must be finite and nonnegative. Equality passes. This bound covers the normalization step before learned scale and bias, within the chosen interval.
+
 ## Why BufferShiftLens?
 
 - One channel shifts its mean.

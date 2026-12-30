@@ -12,6 +12,31 @@
 
 </div>
 
+## 一分钟上手 · 同一个激活值会发生多大变化
+
+某通道的均值和方差从 `0/3` 变为 `1/0`。设 `epsilon: 1` 时原有两项检查均通过，但 `"output_check":{"radius":2,"max_shift":2}` 能发现最大漂移达到 3。
+
+在仓库根目录使用 Python 3.11+，无需安装。
+
+```bash
+python buffershiftlens.py examples/activation_drift.json --json
+```
+
+[完整输入](examples/activation_drift.json) · [完整报告](examples/activation_drift.report.json) · 退出码 `1` · `details.layers[0].channels[0]`
+
+```json
+{
+  "channel": 0,
+  "mean_z": 0.5,
+  "variance_ratio": 4.0,
+  "pass": false,
+  "peak_shift": 3.0,
+  "output_pass": false
+}
+```
+
+令 z 为按参考统计量归一化的输入。两次输出之差是 z 的一次函数，绝对值在区间 [−radius, radius] 的端点达到最大。`peak_shift` 对两组统计量使用同一 epsilon。两个设置均须有限且非负，等于阈值算通过。这个界只针对指定区间内、施加可学习缩放和偏置前的归一化结果。
+
 ## 为什么用 BufferShiftLens
 
 - 单通道均值偏移。

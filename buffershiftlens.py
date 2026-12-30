@@ -1,4 +1,4 @@
-"""Local-first project analysis and CLI."""
+"""Locate channel-level changes in exported BatchNorm statistics."""
 
 from __future__ import annotations
 
@@ -51,6 +51,25 @@ PROJECT = "BufferShiftLens"
 TAGLINE = "Locate channel-level changes in exported BatchNorm statistics."
 
 
+def _output_policy(data):
+    if "output_check" not in data:
+        return None
+    policy = data["output_check"]
+    if not isinstance(policy, dict) or policy.keys() != {"radius", "max_shift"}:
+        raise ValueError("output_check requires radius and max_shift")
+    radius, limit = num(policy["radius"]), num(policy["max_shift"])
+    if radius < 0 or limit < 0:
+        raise ValueError("output_check limits must be nonnegative")
+    return radius, limit
+
+
+def _peak_shift(mean_delta, before, after, radius):
+    """For |z| <= radius the drift is affine in reference-normalized z."""
+    offset = mean_delta / math.sqrt(after)
+    slope = math.sqrt(before) / math.sqrt(after) - 1
+    return num(abs(offset) + radius * abs(slope))
+
+
 def analyze(data, base_dir):
     ref = data["reference"]
     cur = data["current"]
@@ -66,6 +85,7 @@ def analyze(data, base_dir):
         or rl < 1
     ):
         raise ValueError("invalid policy")
+    policy = _output_policy(data)
     missing = sorted(ref.keys() - cur.keys())
     extra = sorted(cur.keys() - ref.keys())
     out = []
@@ -86,10 +106,17 @@ def analyze(data, base_dir):
             m, v, n, w = map(num, (m, v, n, w))
             if min(v, w) < 0:
                 raise ValueError("negative variance")
-            z = abs(n - m) / math.sqrt(v + eps)
-            ratio = max((v + eps) / (w + eps), (w + eps) / (v + eps))
+            before, after = num(v + eps), num(w + eps)
+            z = num(abs(n - m) / math.sqrt(before))
+            ratio = num(max(before / after, after / before))
             passed = z <= ml and ratio <= rl
-            detail.append({"channel": i, "mean_z": z, "variance_ratio": ratio, "pass": passed})
+            channel = {"channel": i, "mean_z": z, "variance_ratio": ratio, "pass": passed}
+            if policy:
+                radius, limit = policy
+                peak = _peak_shift(m - n, before, after, radius)
+                channel.update(peak_shift=peak, output_pass=peak <= limit)
+                channel["pass"] = passed and peak <= limit
+            detail.append(channel)
         count = sum(not x["pass"] for x in detail)
         bad += count
         channels += len(detail)
@@ -123,7 +150,7 @@ def main(argv=None):
             raise ValueError("input must be JSON object")
         result = analyze(data, ns.input.parent)
         rendered = json.dumps(result, ensure_ascii=True, allow_nan=False, indent=2)
-    except (ValueError, KeyError, TypeError, OverflowError, OSError) as exc:
+    except (ValueError, KeyError, TypeError, OverflowError, OSError, RecursionError) as exc:
         print(f"input error: {exc}", file=sys.stderr)
         return 2
     if ns.json:

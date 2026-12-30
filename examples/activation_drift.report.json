@@ -1,0 +1,30 @@
+{
+  "schema_version": 1,
+  "ok": false,
+  "summary": {
+    "channels": 1,
+    "flagged_channels": 1,
+    "missing_layers": 0,
+    "unexpected_layers": 0
+  },
+  "details": {
+    "layers": [
+      {
+        "layer": "stem",
+        "flagged_channels": 1,
+        "channels": [
+          {
+            "channel": 0,
+            "mean_z": 0.5,
+            "variance_ratio": 4.0,
+            "pass": false,
+            "peak_shift": 3.0,
+            "output_pass": false
+          }
+        ]
+      }
+    ],
+    "missing": [],
+    "unexpected": []
+  }
+}
