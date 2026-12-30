@@ -35,7 +35,7 @@ python buffershiftlens.py examples/activation_drift.json --json
 }
 ```
 
-For a reference-normalized input z, the difference is affine in z. The largest absolute change on [−radius, radius] occurs at an endpoint. `peak_shift` uses the same epsilon on both sides. Both settings must be finite and nonnegative. Equality passes. This bound covers the normalization step before learned scale and bias, within the chosen interval.
+For a reference-normalized input z, the difference is affine in z. The largest absolute change on [−radius, radius] occurs at an endpoint. `peak_shift` uses the same epsilon on both sides. It takes the variance difference before adding epsilon so even adjacent variances can trigger a zero shift limit. Both settings must be finite and nonnegative. Equality passes. This bound covers the normalization step before learned scale and bias, within the chosen interval.
 
 ## Why BufferShiftLens?
 

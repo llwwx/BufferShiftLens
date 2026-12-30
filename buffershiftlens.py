@@ -63,11 +63,22 @@ def _output_policy(data):
     return radius, limit
 
 
-def _peak_shift(mean_delta, before, after, radius):
+def _scaled_difference(left, right, std):
+    delta = abs(left - right)
+    if math.isfinite(delta):
+        return delta / std
+    # Opposite signs can overflow on subtraction even when the z-score is finite.
+    return abs(left) / std + abs(right) / std
+
+
+def _peak_shift(left, right, variance_delta, before, after, radius):
     """For |z| <= radius the drift is affine in reference-normalized z."""
-    offset = mean_delta / math.sqrt(after)
-    slope = math.sqrt(before) / math.sqrt(after) - 1
-    return num(abs(offset) + radius * abs(slope))
+    std = math.sqrt(after)
+    offset = _scaled_difference(left, right, std)
+    # Rationalize sqrt(before)/std - 1. Common epsilon cancels in the
+    # numerator, and dividing in stages avoids overflowing the denominator.
+    slope = abs(variance_delta) / (math.sqrt(before) + std) / std
+    return num(offset + radius * slope)
 
 
 def analyze(data, base_dir):
@@ -107,13 +118,13 @@ def analyze(data, base_dir):
             if min(v, w) < 0:
                 raise ValueError("negative variance")
             before, after = num(v + eps), num(w + eps)
-            z = num(abs(n - m) / math.sqrt(before))
+            z = num(_scaled_difference(m, n, math.sqrt(before)))
             ratio = num(max(before / after, after / before))
             passed = z <= ml and ratio <= rl
             channel = {"channel": i, "mean_z": z, "variance_ratio": ratio, "pass": passed}
             if policy:
                 radius, limit = policy
-                peak = _peak_shift(m - n, before, after, radius)
+                peak = _peak_shift(m, n, v - w, before, after, radius)
                 channel.update(peak_shift=peak, output_pass=peak <= limit)
                 channel["pass"] = passed and peak <= limit
             detail.append(channel)

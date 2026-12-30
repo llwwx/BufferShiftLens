@@ -35,7 +35,7 @@ python buffershiftlens.py examples/activation_drift.json --json
 }
 ```
 
-令 z 为按参考统计量归一化的输入。两次输出之差是 z 的一次函数，绝对值在区间 [−radius, radius] 的端点达到最大。`peak_shift` 对两组统计量使用同一 epsilon。两个设置均须有限且非负，等于阈值算通过。这个界只针对指定区间内、施加可学习缩放和偏置前的归一化结果。
+令 z 为按参考统计量归一化的输入。两次输出之差是 z 的一次函数，绝对值在区间 [−radius, radius] 的端点达到最大。`peak_shift` 对两组统计量使用同一 epsilon。先求原始方差之差，再计算加上 epsilon 后的标准差。即使两个方差只差一个浮点步长，也能检出超出零上限的漂移。两个设置均须有限且非负，等于阈值算通过。这个界只针对指定区间内、施加可学习缩放和偏置前的归一化结果。
 
 ## 为什么用 BufferShiftLens
 
