@@ -65,7 +65,7 @@ buffershiftlens examples/flagged.json
 
 ## 工作原理
 
-reference 与 current 的层名和向量长度必须匹配。每层给出 mean 与非负 var。按通道计算标准化均值偏移和对称方差比，要求 epsilon 为正、mean_limit 非负、ratio_limit 至少为 1。
+逐一比较匹配的通道。两侧方差都加上 `epsilon`，均值变化的绝对值除以修正后的参考标准差，方差比取修正后较大值除以较小值。各层按超限通道数降序排列。
 
 ## 集成示例
 
@@ -108,7 +108,7 @@ buffershiftlens examples/clean.json --json > report.json
 
 ## 输入与输出
 
-输入为 UTF-8 JSON 对象。各字段的约束见上方工作原理。
+`reference` 和 `current` 按层名提供数值数组 `mean` 与非负数组 `var`。参考快照至少包含一层。每个共有层的四个数组必须非空且等长。设置 `mean_limit ≥ 0` 和 `ratio_limit ≥ 1`。`epsilon` 必须为正，默认 `1e-5`。
 
 下表列出 [clean.json](examples/clean.json) 和 [flagged.json](examples/flagged.json) 的字段。括号内为集合大小，横线表示该样例未提供此字段。
 
@@ -146,7 +146,11 @@ buffershiftlens [-h] [--version] [--json] input
 
 ## 适用范围与限制
 
-结果只描述漂移，不改模型。
+即使共有通道全部通过，缺失层或新增层仍会列入报告并导致检查失败。向量长度不一致属于输入错误。结果描述快照间的漂移，不进行假设检验。
+
+## 相关接口
+
+用 [PyTorch 工具](https://docs.pytorch.org/docs/stable/optim.html) 重新估计 BatchNorm 统计量会改变运行缓冲区。导出对应层的快照后，可在这里比较差异，模型状态保持不变。
 
 ## 开发验证
 

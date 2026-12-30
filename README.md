@@ -65,7 +65,7 @@ buffershiftlens examples/flagged.json
 
 ## How it works
 
-Quantify standardized running-mean shift and symmetric variance ratio per channel using baseline statistics and an explicit epsilon. Rank problematic layers by affected channels.
+For each matched channel, add `epsilon` to both variances. Divide the absolute mean change by the adjusted reference standard deviation. Compare the larger adjusted variance to the smaller one, then rank layers by the number of flagged channels.
 
 ## Integration
 
@@ -108,7 +108,7 @@ buffershiftlens examples/clean.json --json > report.json
 
 ## Input and output
 
-reference and current map layer to {mean:[number],var:[nonnegative number]}; epsilon>0, mean_limit>=0, ratio_limit>=1. Both layer inventories and lengths must match.
+`reference` and `current` map layer names to numeric `mean` and nonnegative `var` arrays. The reference must contain a layer. For each shared layer all four vectors must have the same positive length. Set `mean_limit ≥ 0` and `ratio_limit ≥ 1`. A positive `epsilon` defaults to `1e-5`.
 
 The table describes [clean.json](examples/clean.json) and [flagged.json](examples/flagged.json). Counts in parentheses give collection sizes. A dash marks an omitted field.
 
@@ -146,11 +146,11 @@ Use `--json` for structured output, `--version` for the installed version and `-
 
 ## Scope and limits
 
-Descriptive drift, not a hypothesis test. Export calibrated buffers at corresponding layers; this tool never changes model state.
+Missing and unexpected layers appear in the report and fail the check even if every shared channel passes. Mismatched vector lengths are invalid input. The comparison describes drift and performs no hypothesis test.
 
 ## Related API
 
-[PyTorch BatchNorm utilities](https://docs.pytorch.org/docs/stable/optim.html). Re-estimation changes running buffers; this package compares snapshots without changing them.
+Re-estimating BatchNorm statistics with [PyTorch utilities](https://docs.pytorch.org/docs/stable/optim.html) changes running buffers. Export snapshots at corresponding layers to compare them here without changing the model.
 
 ## Development
 
