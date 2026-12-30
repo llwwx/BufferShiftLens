@@ -1,27 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" xml:lang="zh-CN">
-<title>BufferShiftLens · 批归一化均值与方差缓冲统计的逐通道漂移</title>
-<rect x="0" y="0" width="960" height="280" fill="#0a1426" rx="20" stroke="none"/>
-<defs><pattern id="mesh" width="18" height="18" patternUnits="userSpaceOnUse"><circle cx="3" cy="3" r="1" fill="#304565"/></pattern></defs>
-<rect x="528" y="0" width="432" height="280" fill="url(#mesh)" rx="16" stroke="none"/>
-<rect x="38" y="45" width="6" height="6" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="47" y="39" width="6" height="12" fill="#79dfff" rx="2" stroke="none"/>
-<rect x="56" y="33" width="6" height="18" fill="#79dfff" rx="2" stroke="none"/>
-<text x="80" y="50" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="15" font-weight="650" fill="#79dfff" text-anchor="start">深度学习训练诊断</text>
-<text x="36" y="116" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="49" font-weight="700" fill="#eff6ff" text-anchor="start">BufferShiftLens</text>
-<text x="40" y="157" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="18" font-weight="400" fill="#b7c8df" text-anchor="start">批归一化均值与方差缓冲统计的逐通道漂移</text>
-<rect x="40" y="220" width="136" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="108.0" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">Python 3.11+</text>
-<rect x="188" y="220" width="107" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="241.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">本地命令行</text>
-<rect x="307" y="220" width="65" height="31" fill="#162a42" rx="15" stroke="#304363"/>
-<text x="339.5" y="241" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="14" font-weight="500" fill="#eff6ff" text-anchor="middle">JSON</text>
-<rect x="580" y="31" width="346" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="606" cy="60" r="5" fill="#79dfff"/>
-<text x="622" y="65" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#b7c8df" text-anchor="start">示例对照</text>
-<rect x="600" y="82" width="305" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="602" y="115" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="19" font-weight="600" fill="#eff6ff" text-anchor="start">flagged_channels</text>
-<text x="603" y="163" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#6de6c4" text-anchor="start">通过</text>
-<text x="903" y="163" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<text x="603" y="213" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="600" fill="#ffbd7d" text-anchor="start">需复核</text>
-<text x="903" y="213" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="22" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="280" viewBox="0 0 960 280" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">BufferShiftLens</title>
+<desc id="desc">对照两份 BatchNorm 缓冲统计，界定同一输入归一化后的最大输出变化。</desc>
+<defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#1d1635"/><stop offset="1" stop-color="#35295d"/></linearGradient></defs>
+<rect x="0" y="0" width="960" height="280" rx="0" fill="url(#g)"/>
+<path d="M0 0L0 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M40 0L40 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M80 0L80 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M120 0L120 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M160 0L160 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M200 0L200 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M240 0L240 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M280 0L280 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M320 0L320 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M360 0L360 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M400 0L400 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M440 0L440 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M480 0L480 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M520 0L520 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M560 0L560 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M600 0L600 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M640 0L640 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M680 0L680 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M720 0L720 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M760 0L760 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M800 0L800 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M840 0L840 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M880 0L880 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M920 0L920 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M960 0L960 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 0L960 0" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 35L960 35" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 70L960 70" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 105L960 105" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 140L960 140" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 175L960 175" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 210L960 210" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 245L960 245" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M0 280L960 280" fill="none" stroke="#d8b6ff" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.085"/>
+<path d="M-94 210c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M-94 214c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<path d="M-94 218c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M-94 222c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.7"/>
+<path d="M-94 226c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+<path d="M-94 230c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+<path d="M-94 234c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.3999999999999999"/>
+<path d="M-94 238c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#d8b6ff" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.29999999999999993"/>
+<path d="M708 194c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M708 198c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.9"/>
+<path d="M708 202c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.8"/>
+<path d="M708 206c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.7"/>
+<path d="M708 210c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.6"/>
+<path d="M708 214c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+<path d="M708 218c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.3999999999999999"/>
+<path d="M708 222c78 0 85 -160 167 -160s104 160 203 160" fill="none" stroke="#ffb979" stroke-width="1.5" stroke-linejoin="round" stroke-linecap="round" opacity="0.29999999999999993"/>
+<rect x="219" y="32" width="521" height="212" rx="90" fill="#1d1635" opacity="0.72"/>
+<text x="480" y="75" font-size="16" fill="#d8b6ff" font-weight="700" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">批次归一化</text>
+<text x="480" y="148" font-size="52" fill="#faeffe" font-weight="700" text-anchor="middle">BufferShiftLens</text>
+<text x="480" y="197" font-size="25" fill="#faeffe" font-weight="500" text-anchor="middle" font-family="Georgia,'Times New Roman','Songti SC','SimSun',serif">同一通道的输出会偏移多少？</text>
 </svg>

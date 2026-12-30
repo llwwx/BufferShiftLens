@@ -1,35 +1,43 @@
-<svg xmlns="http://www.w3.org/2000/svg" width="960" height="344" viewBox="0 0 960 344" role="img" xml:lang="en">
-<title>BufferShiftLens · One channel shifts its mean.</title>
-<rect x="0" y="0" width="960" height="344" fill="#0a1426" rx="18" stroke="none"/>
-<text x="32" y="43" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="23" font-weight="650" fill="#eff6ff" text-anchor="start">One channel shifts its mean.</text>
-<text x="33" y="76" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="16" font-weight="400" fill="#b7c8df" text-anchor="start">Compare the same report fields across the two example files.</text>
-<rect x="30" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="54" cy="128" r="5" fill="#6de6c4"/>
-<text x="72" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#6de6c4" text-anchor="start">PASS</text>
-<text x="448" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">clean.json</text>
-<rect x="49" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="51" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged_channels</text>
-<text x="449" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="52" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<text x="51" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">channels</text>
-<text x="449" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="52" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="52" y="240" width="396.0" height="4" fill="#6de6c4" rx="2" stroke="none"/>
-<text x="51" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing_layers</text>
-<text x="449" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
-<rect x="491" y="99" width="440" height="218" fill="#132239" rx="14" stroke="#304363"/>
-<circle cx="515" cy="128" r="5" fill="#ffbd7d"/>
-<text x="533" y="134" font-family="Segoe UI,Microsoft YaHei,Noto Sans CJK SC,Arial,sans-serif" font-size="17" font-weight="650" fill="#ffbd7d" text-anchor="start">REVIEW</text>
-<text x="909" y="134" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="end">flagged.json</text>
-<rect x="510" y="149" width="400" height="1" fill="#304363" rx="0" stroke="none"/>
-<text x="512" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">flagged_channels</text>
-<text x="910" y="181" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="191" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="191" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">channels</text>
-<text x="910" y="230" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">2</text>
-<rect x="513" y="240" width="396" height="4" fill="#304363" rx="2" stroke="none"/>
-<rect x="513" y="240" width="396.0" height="4" fill="#ffbd7d" rx="2" stroke="none"/>
-<text x="512" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="16" font-weight="500" fill="#b7c8df" text-anchor="start">missing_layers</text>
-<text x="910" y="279" font-family="Consolas,Liberation Mono,DejaVu Sans Mono,monospace" font-size="18" font-weight="650" fill="#eff6ff" text-anchor="end">0</text>
+<svg xmlns="http://www.w3.org/2000/svg" width="960" height="352" viewBox="0 0 960 352" role="img" aria-labelledby="title desc" font-family="Arial,'Helvetica Neue','Microsoft YaHei','Noto Sans CJK SC',sans-serif">
+<title id="title">The largest gap is 3 at the left edge of the reference interval</title>
+<desc id="desc">Here the old normalized output is ¤z¤ and the new one is ¤2z − 1¤. At ¤z = −2¤ the outputs are −2 and −5. Their absolute gap exceeds the allowed 2.</desc>
+<rect x="0" y="0" width="960" height="352" rx="0" fill="#f8f3fe"/>
+<path d="M88 49L88 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M200 49L200 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M312 49L312 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M424 49L424 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M536 49L536 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 49L536 49" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 80L536 80" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 111L536 111" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 142L536 142" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 173L536 173" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 204L536 204" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 235L536 235" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 266L536 266" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 297L536 297" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.15"/>
+<path d="M88 142L536 142" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+<path d="M312 49L312 298" fill="none" stroke="#6f48b7" stroke-width="1" stroke-linejoin="round" stroke-linecap="round" opacity="0.5"/>
+<path d="M88 204L536 80" fill="none" stroke="#6f48b7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<path d="M88 297L536 49" fill="none" stroke="#1d1635" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="88" y="326" font-size="17" fill="#1d1635" font-weight="500" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">-2</text>
+<text x="200" y="326" font-size="17" fill="#1d1635" font-weight="500" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">-1</text>
+<text x="312" y="326" font-size="17" fill="#1d1635" font-weight="500" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0</text>
+<text x="424" y="326" font-size="17" fill="#1d1635" font-weight="500" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">1</text>
+<text x="536" y="326" font-size="17" fill="#1d1635" font-weight="500" text-anchor="middle" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2</text>
+<text x="55" y="303" font-size="17" fill="#1d1635" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">−5</text>
+<text x="55" y="210" font-size="17" fill="#1d1635" font-weight="600" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">−2</text>
+<text x="55" y="149" font-size="17" fill="#1d1635" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">0</text>
+<text x="55" y="56" font-size="17" fill="#1d1635" font-weight="500" text-anchor="end" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">3</text>
+<path d="M88 204L88 297" fill="none" stroke="#c65e27" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<circle cx="88" cy="204" r="8" fill="#6f48b7"/>
+<circle cx="88" cy="297" r="8" fill="#1d1635"/>
+<text x="119" y="258" font-size="21" fill="#974524" font-weight="700">Δ 3</text>
+<text x="602" y="64" font-size="29" fill="#1d1635" font-weight="700">Same input,</text>
+<text x="602" y="103.15" font-size="29" fill="#1d1635" font-weight="700">different response</text>
+<path d="M602 160L654 160" fill="none" stroke="#6f48b7" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="673" y="166" font-size="22" fill="#6f48b7" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">z</text>
+<path d="M602 206L654 206" fill="none" stroke="#1d1635" stroke-width="4" stroke-linejoin="round" stroke-linecap="round"/>
+<text x="673" y="213" font-size="22" fill="#1d1635" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">2z − 1</text>
+<text style="white-space:pre" x="603" y="287" font-size="19" fill="#96431c" font-weight="600" font-family="Consolas,Menlo,'Liberation Mono','Microsoft YaHei',monospace">PEAK 3  &gt;  LIMIT 2</text>
 </svg>

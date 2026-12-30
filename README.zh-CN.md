@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.zh-CN.svg" alt="BufferShiftLens · 批归一化均值与方差缓冲统计的逐通道漂移" width="100%">
+<img src="assets/banner.zh-CN.svg" alt="BufferShiftLens · 参考区间左端的最大差值为 3" width="100%">
 
-**批归一化均值与方差缓冲统计的逐通道漂移**
-
-<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
+**对照两份 BatchNorm 缓冲统计，界定同一输入归一化后的最大输出变化。**
 
 [English](README.md) · **简体中文** · [持续集成](https://github.com/llwwx/BufferShiftLens/actions/workflows/ci.yml)
 
 [快速开始](#快速开始) · [集成示例](#集成示例) · [输入与输出](#输入与输出) · [命令行参考](#命令行参考) · [开发验证](#开发验证)
 
 </div>
+
+均值和方差都通过检查，**输出变化仍可能超限**。给定参考区间，核对模型下一层将收到的激活值。
 
 ## 一分钟上手 · 同一个激活值会发生多大变化
 
@@ -37,13 +37,17 @@ python buffershiftlens.py examples/activation_drift.json --json
 
 令 z 为按参考统计量归一化的输入。两次输出之差是 z 的一次函数，绝对值在区间 [−radius, radius] 的端点达到最大。`peak_shift` 对两组统计量使用同一 epsilon。先求原始方差之差，再计算加上 epsilon 后的标准差。即使两个方差只差一个浮点步长，也能检出超出零上限的漂移。两个设置均须有限且非负，等于阈值算通过。这个界只针对指定区间内、施加可学习缩放和偏置前的归一化结果。
 
+<img src="assets/demo.zh-CN.svg" alt="activation_drift.json 的终端结果及退出码 1" width="100%">
+
 ## 为什么用 BufferShiftLens
 
 - 单通道均值偏移。
 - 方差骤降。
 - 层平均值掩盖了局部异常。
 
-<img src="assets/concept.zh-CN.svg" alt="通过与复核样例的字段对照 · flagged_channels" width="100%">
+<img src="assets/concept.zh-CN.svg" alt="参考区间左端的最大差值为 3" width="100%">
+
+原归一化输出为 `z`，新输出为 `2z − 1`。当 `z = −2` 时，输出分别是 −2 和 −5，绝对差超过上限 2。
 
 ## 快速开始
 
@@ -60,8 +64,6 @@ buffershiftlens examples/clean.json --json
 ```bash
 buffershiftlens examples/flagged.json
 ```
-
-<img src="assets/demo.zh-CN.svg" alt="BufferShiftLens 两组示例的终端输出及退出码 0 和 1" width="100%">
 
 ## 工作原理
 
@@ -153,6 +155,8 @@ buffershiftlens [-h] [--version] [--json] input
 用 [PyTorch 工具](https://docs.pytorch.org/docs/stable/optim.html) 重新估计 BatchNorm 统计量会改变运行缓冲区。导出对应层的快照后，可在这里比较差异，模型状态保持不变。
 
 ## 开发验证
+
+<img src="assets/badges.zh-CN.svg" alt="Python 3.11+，零运行依赖，版本 0.1.0，Ruff 0.17.8，0BSD" height="22">
 
 仓库的[工作流](.github/workflows/ci.yml)覆盖 Linux、Windows、macOS 和 Python 3.11、3.12。可在干净的环境中从仓库根目录用 Bash 复核。
 

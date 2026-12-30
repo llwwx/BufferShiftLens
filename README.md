@@ -1,16 +1,16 @@
 <div align="center">
 
-<img src="assets/banner.svg" alt="BufferShiftLens · Locate channel-level changes in exported BatchNorm statistics." width="100%">
+<img src="assets/banner.svg" alt="BufferShiftLens · The largest gap is 3 at the left edge of the reference interval" width="100%">
 
-**Locate channel-level changes in exported BatchNorm statistics.**
-
-<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
+**Compare BatchNorm buffers and bound how far the same activation can move after normalization.**
 
 **English** · [简体中文](README.zh-CN.md) · [Actions](https://github.com/llwwx/BufferShiftLens/actions/workflows/ci.yml)
 
 [Quick start](#quick-start) · [Integration](#integration) · [Input and output](#input-and-output) · [CLI reference](#cli-reference) · [Development](#development)
 
 </div>
+
+Stored means and variances can pass both checks while the **output changes too much**. Use a reference interval to test the activations your next model stage will receive.
 
 ## One minute · What happens to the same activation?
 
@@ -37,13 +37,17 @@ python buffershiftlens.py examples/activation_drift.json --json
 
 For a reference-normalized input z, the difference is affine in z. The largest absolute change on [−radius, radius] occurs at an endpoint. `peak_shift` uses the same epsilon on both sides. It takes the variance difference before adding epsilon so even adjacent variances can trigger a zero shift limit. Both settings must be finite and nonnegative. Equality passes. This bound covers the normalization step before learned scale and bias, within the chosen interval.
 
+<img src="assets/demo.svg" alt="activation_drift.json · BufferShiftLens terminal output and exit 1" width="100%">
+
 ## Why BufferShiftLens?
 
 - One channel shifts its mean.
 - A variance collapses.
 - A layer average hides an outlier.
 
-<img src="assets/concept.svg" alt="Compare clean and flagged examples · flagged_channels" width="100%">
+<img src="assets/concept.svg" alt="The largest gap is 3 at the left edge of the reference interval" width="100%">
+
+Here the old normalized output is `z` and the new one is `2z − 1`. At `z = −2` the outputs are −2 and −5. Their absolute gap exceeds the allowed 2.
 
 ## Quick start
 
@@ -60,8 +64,6 @@ The next command intentionally exits with code 1. Inspect the report to see why 
 ```bash
 buffershiftlens examples/flagged.json
 ```
-
-<img src="assets/demo.svg" alt="BufferShiftLens terminal output for both fixtures, exit codes 0 and 1" width="100%">
 
 ## How it works
 
@@ -153,6 +155,8 @@ Missing and unexpected layers appear in the report and fail the check even if ev
 Re-estimating BatchNorm statistics with [PyTorch utilities](https://docs.pytorch.org/docs/stable/optim.html) changes running buffers. Export snapshots at corresponding layers to compare them here without changing the model.
 
 ## Development
+
+<img src="assets/badges.svg" alt="Python 3.11+, no dependencies, v0.1.0, Ruff 0.17.8, 0BSD" height="22">
 
 The [workflow](.github/workflows/ci.yml) checks Python 3.11 and 3.12 on Linux, Windows and macOS. In a fresh environment, run these commands from the repository root in Bash.
 
